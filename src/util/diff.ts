@@ -14,11 +14,17 @@ function coalesce(tokens: Iterable<string>): string {
   return Array.from(tokens).join('');
 }
 
-export function buildInlineDiff(a: string, b: string, granularity: 'word' | 'char' = 'word'): ReadonlyArray<DiffSegment> {
+export function buildInlineDiff(
+  a: string,
+  b: string,
+  granularity: 'word' | 'char' = 'word'
+): ReadonlyArray<DiffSegment> {
   const g = granularity === 'char' ? 'char' : 'word';
   const aTokens = tokenize(a, g);
   const bTokens = tokenize(b, g);
-  const changes = diffArrays(aTokens, bTokens, { comparator: (x, y) => x === y });
+  const changes = diffArrays(aTokens, bTokens, {
+    comparator: (x, y) => x === y,
+  });
 
   const segments: DiffSegment[] = [];
   for (const ch of changes) {
@@ -47,5 +53,3 @@ export function buildInlineDiff(a: string, b: string, granularity: 'word' | 'cha
   }
   return merged;
 }
-
-

@@ -22,11 +22,14 @@ export async function openInEditor(seedText: string = ''): Promise<string> {
     child.on('error', reject);
     child.on('exit', (code) => {
       if (code === 0) resolve();
-      else reject(Object.assign(new Error(`Editor exited with code ${code}`), { exitCode: code }));
+      else
+        reject(
+          Object.assign(new Error(`Editor exited with code ${code}`), {
+            exitCode: code,
+          })
+        );
     });
   });
 
   return await fsp.readFile(tmpPath, 'utf-8');
 }
-
-

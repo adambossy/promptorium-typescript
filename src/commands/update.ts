@@ -24,7 +24,10 @@ export default class Update extends Command {
 
   static flags = {
     file: Flags.string({ description: 'Read prompt text from file' }),
-    edit: Flags.boolean({ description: 'Open $EDITOR to edit the prompt text', default: false }),
+    edit: Flags.boolean({
+      description: 'Open $EDITOR to edit the prompt text',
+      default: false,
+    }),
   };
 
   async run(): Promise<void> {
@@ -65,5 +68,3 @@ export default class Update extends Command {
     }
   }
 }
-
-

@@ -148,9 +148,7 @@ export class FileSystemPromptStorage implements StoragePort {
       await fsp.mkdir(base, { recursive: true });
       return { key, baseDir: base, managedByRoot: true };
     }
-    const base = path.isAbsolute(customDir)
-      ? path.resolve(customDir)
-      : path.resolve(this.repoRoot, customDir);
+    const base = path.isAbsolute(customDir) ? path.resolve(customDir) : path.resolve(this.repoRoot, customDir);
     await fsp.mkdir(base, { recursive: true });
     const meta = await this.loadMeta();
     meta.custom_dirs[key] = this.storeDirValue(base);
@@ -178,7 +176,11 @@ export class FileSystemPromptStorage implements StoragePort {
       const entries = await fsp.readdir(this.root, { withFileTypes: true });
       for (const e of entries) {
         if (e.isDirectory() && e.name !== '__pycache__') {
-          keys.set(e.name, { key: e.name, baseDir: path.join(this.root, e.name), managedByRoot: true });
+          keys.set(e.name, {
+            key: e.name,
+            baseDir: path.join(this.root, e.name),
+            managedByRoot: true,
+          });
         }
       }
     } catch {}
@@ -192,7 +194,11 @@ export class FileSystemPromptStorage implements StoragePort {
       const pairs = ref.managedByRoot
         ? await this.scanDefaultVersions(key)
         : await this.scanCustomVersions(key, ref.baseDir);
-      const versions: PromptVersion[] = pairs.map(([n, p]) => ({ key, version: n, path: p }));
+      const versions: PromptVersion[] = pairs.map(([n, p]) => ({
+        key,
+        version: n,
+        path: p,
+      }));
       out.push({ ref, versions });
     }
     return out;
@@ -208,9 +214,7 @@ export class FileSystemPromptStorage implements StoragePort {
   async writeNewVersion(key: string, content: string): Promise<PromptVersion> {
     const ref = await this.getPromptRef(key);
     const next = await this.nextVersion(key, ref);
-    const p = ref.managedByRoot
-      ? path.join(ref.baseDir, `${next}.md`)
-      : path.join(ref.baseDir, `${key}-${next}.md`);
+    const p = ref.managedByRoot ? path.join(ref.baseDir, `${next}.md`) : path.join(ref.baseDir, `${key}-${next}.md`);
     await atomicWriteText(p, content);
     return { key, version: next, path: p };
   }
@@ -235,16 +239,22 @@ export class FileSystemPromptStorage implements StoragePort {
     if (ref.managedByRoot) {
       const pairs = await this.scanDefaultVersions(key);
       for (const [, p] of pairs) {
-        try { await fsp.unlink(p); } catch {}
+        try {
+          await fsp.unlink(p);
+        } catch {}
       }
       // remove directory afterwards
-      try { await fsp.rmdir(ref.baseDir); } catch {}
+      try {
+        await fsp.rmdir(ref.baseDir);
+      } catch {}
       return pairs.length;
     }
     // custom-managed
     const pairs = await this.scanCustomVersions(key, ref.baseDir);
     for (const [, p] of pairs) {
-      try { await fsp.unlink(p); } catch {}
+      try {
+        await fsp.unlink(p);
+      } catch {}
     }
     const meta = await this.loadMeta();
     if (Object.prototype.hasOwnProperty.call(meta.custom_dirs, key)) {
@@ -271,5 +281,3 @@ export class FileSystemPromptStorage implements StoragePort {
     return await fsp.readFile(p, 'utf-8');
   }
 }
-
-

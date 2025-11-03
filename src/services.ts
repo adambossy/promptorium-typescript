@@ -54,5 +54,3 @@ export class PromptService {
     return { key, v1, v2, segments };
   }
 }
-
-

@@ -8,11 +8,11 @@ export default class DeleteCmd extends Command {
   static description = 'Delete the latest or all versions of a prompt';
 
   static args = {
-    key: Args.string({ required: true })
+    key: Args.string({ required: true }),
   } as const;
 
   static flags = {
-    all: Flags.boolean({ description: 'Delete all versions', default: false })
+    all: Flags.boolean({ description: 'Delete all versions', default: false }),
   };
 
   async run(): Promise<void> {
@@ -39,5 +39,3 @@ export default class DeleteCmd extends Command {
     }
   }
 }
-
-

@@ -2,7 +2,12 @@ import path from 'node:path';
 import { promises as fsp } from 'node:fs';
 
 async function exists(p: string): Promise<boolean> {
-  try { await fsp.access(p); return true; } catch { return false; }
+  try {
+    await fsp.access(p);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function findRepoRoot(start?: string): Promise<string> {
@@ -21,5 +26,3 @@ export async function findRepoRoot(start?: string): Promise<string> {
     current = parent;
   }
 }
-
-

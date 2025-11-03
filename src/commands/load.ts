@@ -8,11 +8,11 @@ export default class Load extends Command {
   static description = 'Print a prompt version to stdout';
 
   static args = {
-    key: Args.string({ required: true })
+    key: Args.string({ required: true }),
   } as const;
 
   static flags = {
-    version: Flags.integer({ description: 'Specific version to load' })
+    version: Flags.integer({ description: 'Specific version to load' }),
   };
 
   async run(): Promise<void> {
@@ -30,5 +30,3 @@ export default class Load extends Command {
     }
   }
 }
-
-

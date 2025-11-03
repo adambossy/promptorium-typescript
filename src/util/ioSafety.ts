@@ -7,7 +7,11 @@ export async function ensureParentDir(filePath: string): Promise<void> {
   await fsp.mkdir(path.dirname(filePath), { recursive: true });
 }
 
-export async function atomicWriteText(filePath: string, content: string, encoding: BufferEncoding = 'utf-8'): Promise<void> {
+export async function atomicWriteText(
+  filePath: string,
+  content: string,
+  encoding: BufferEncoding = 'utf-8'
+): Promise<void> {
   await ensureParentDir(filePath);
   const dir = path.dirname(filePath);
   const tmpName = path.join(dir, `.tmp_${crypto.randomUUID()}`);
@@ -29,16 +33,20 @@ export async function atomicWriteText(filePath: string, content: string, encodin
       }
     } catch {}
     // Clean up temp file on failure
-    try { await fsp.unlink(tmpName); } catch {}
+    try {
+      await fsp.unlink(tmpName);
+    } catch {}
     throw err;
   });
   // Best-effort fsync the directory to persist the rename
   try {
     const dfd = fs.openSync(dir, 'r');
-    try { fs.fsyncSync(dfd); } finally { fs.closeSync(dfd); }
+    try {
+      fs.fsyncSync(dfd);
+    } finally {
+      fs.closeSync(dfd);
+    }
   } catch {
     // ignore
   }
 }
-
-

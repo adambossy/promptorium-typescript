@@ -11,5 +11,3 @@ export interface StoragePort {
   deleteAll(key: string): Promise<number>;
   readVersion(key: string, version?: number | null): Promise<string>;
 }
-
-

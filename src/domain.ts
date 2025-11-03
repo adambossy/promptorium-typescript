@@ -70,5 +70,3 @@ export class NoContentProvided extends PromptError {
     this.name = 'NoContentProvided';
   }
 }
-
-

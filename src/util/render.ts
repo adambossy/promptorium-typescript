@@ -11,5 +11,3 @@ export function renderDiffToConsole(result: DiffResult): void {
   // Using process.stdout.write preserves no extra newline differences
   process.stdout.write(out + '\n');
 }
-
-

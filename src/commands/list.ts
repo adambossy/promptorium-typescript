@@ -22,5 +22,3 @@ export default class ListCmd extends Command {
     this.log('');
   }
 }
-
-
