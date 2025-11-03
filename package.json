@@ -1,0 +1,42 @@
+{
+  "name": "promptorium",
+  "version": "0.1.0-ts",
+  "description": "CLI + library for managing versioned prompts (TypeScript port)",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "prompts": "./bin/prompts"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "src/data/wordlist.txt"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest",
+    "prepare": "tsc -p tsconfig.json"
+  },
+  "oclif": {
+    "commands": "./dist/commands"
+  },
+  "dependencies": {
+    "@oclif/core": "^4.0.2",
+    "chalk": "^5.3.0",
+    "diff": "^5.2.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}
+
+

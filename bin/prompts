@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+import('../dist/cli.js').then(({ run }) => run()).catch(async (err) => {
+  console.error(err?.message ?? String(err));
+  process.exitCode = typeof err?.exitCode === 'number' ? err.exitCode : 1;
+});
+
+
