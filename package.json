@@ -20,8 +20,11 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest",
-    "prepare": "tsc -p tsconfig.json"
+    "lint": "bunx eslint . --max-warnings=0",
+    "format": "bunx prettier --write .",
+    "format:check": "bunx prettier --check .",
+    "test": "bun test --bail",
+    "prepare": "husky"
   },
   "oclif": {
     "commands": "./dist/commands"
@@ -33,8 +36,15 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.0",
     "@types/node": "^22.7.4",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
+    "eslint": "^9.38.0",
+    "husky": "^9.1.6",
+    "prettier": "^3.6.2",
     "typescript": "^5.4.5",
+    "typescript-eslint": "^8.46.2",
     "vitest": "^1.6.0"
   }
 }
